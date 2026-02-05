@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine? 💕</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Nunito',sans-serif;
+    background:#FFF0F5;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+.floating-heart{
+    position:fixed;
+    font-size:2rem;
+    animation:float-up linear infinite;
+    z-index:0;
+    pointer-events:none;
+}
+
+@keyframes float-up{
+0%{transform:translateY(100vh);opacity:0;}
+10%{opacity:1;}
+90%{opacity:1;}
+100%{transform:translateY(-100vh);opacity:0;}
+}
+
+.container{
+    position:relative;
+    z-index:10;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(12px);
+    border-radius:30px;
+    box-shadow:0 25px 50px rgba(0,0,0,.1);
+    padding:3rem;
+    max-width:600px;
+    width:100%;
+    border:4px solid #FFC0CB;
+    text-align:center;
+}
+
+.success-card{
+    border-color:#32CD32;
+}
+
+.card-image{
+    width:200px;
+    height:200px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #FF69B4;
+    margin:0 auto 2rem;
+}
+
+h1{
+    font-family:'Fredoka',sans-serif;
+    font-size:3rem;
+    color:#4A0404;
+    margin-bottom:1rem;
+}
+
+.question{
+    font-size:1.5rem;
+    margin-bottom:2rem;
+}
+
+.message{
+    color:#FF0000;
+    font-size:1.25rem;
+    font-weight:600;
+    margin-bottom:1.5rem;
+    min-height:30px;
+}
+
+.button-container{
+    position:relative;
+    height:150px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:1.5rem;
+}
+
+button{
+    font-family:'Fredoka',sans-serif;
+    font-weight:bold;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:1.25rem;
+}
+
+.yes-button{
+    background:#FF69B4;
+    color:white;
+    padding:1rem 3rem;
+}
+
+.no-button{
+    background:#FFC0CB;
+    color:#4A0404;
+    padding:.75rem 2rem;
+    position:absolute;
+}
+
+.form-section{
+    margin-top:20px;
+    text-align:left;
+}
+
+.form-section h2{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    margin-top:5px;
+}
+
+.submit-btn{
+    width:100%;
+    background:#FF69B4;
+    color:white;
+    padding:12px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.hidden{display:none;}
+</style>
+</head>
+
+<body>
+
+<div id="floating-hearts"></div>
+
+<div class="container">
+
+<!-- Proposal Card -->
+<div id="proposal-card" class="card">
+
+<img src="download.jpg" class="card-image">
+
+<h1>Anushka my bebuu 💕</h1>
+<p class="question">Will you be my Valentine?</p>
+
+<div id="message" class="message"></div>
+
+<div class="button-container" id="button-container">
+<button class="yes-button" id="yes-button" onclick="handleYes()">Yes! 💖</button>
+<button class="no-button" id="no-button" onclick="handleNo()">No 😢</button>
+</div>
+
+</div>
+
+<!-- Success Card -->
+<div id="success-card" class="card success-card hidden">
+
+<img src="anushka.jpg" class="card-image">
+
+<h1>Yeaah! 🎉</h1>
+<p>I knew u love me alot  💕</p>
+<p>Happy Valentine's Day! 💖✨
+    and a great life  together.
+</p>
+
+<!-- FORM -->
+<div class="form-section">
+<h2>One Last Thing 💌</h2>
+
+<form action="https://formspree.io/f/mqedzyea" method="POST">
+
+<div class="form-group">
+<label>1. What is ur favourite memory of us?</label>
+<textarea name="love_about_us" rows="2" required></textarea>
+</div>
+
+<div class="form-group">
+<label>2. How can i make you feel more loved?</label>
+<input type="text" name="how?" required>
+</div>
+
+<div class="form-group">
+<label>3. what is ur one dream u wanna achieve? ❤️</label>
+<textarea name="atleast one" rows="2" required></textarea>
+</div>
+
+<button type="submit" class="submit-btn">Submit 💖</button>
+
+</form>
+
+</div>
+</div>
+</div>
+
+<script>
+function createFloatingHearts(){
+const container=document.getElementById('floating-hearts');
+for(let i=0;i<15;i++){
+const heart=document.createElement('div');
+heart.className='floating-heart';
+heart.textContent='❤️';
+heart.style.left=`${i*7}%`;
+heart.style.animationDuration=`${8+Math.random()*4}s`;
+heart.style.animationDelay=`${i*.5}s`;
+container.appendChild(heart);
+}
+}
+
+const funnyMessages=[
+"Are you sure? 🤔",
+"Think again! 💭",
+"Wrong answer! 😅",
+"Don't break my heart! 💔",
+"Last chance! 🥺"
+];
+
+let noClickCount=0;
+
+function moveNoButton(){
+const container=document.getElementById('button-container');
+const button=document.getElementById('no-button');
+
+const maxX=container.clientWidth-150;
+const maxY=container.clientHeight-60;
+
+button.style.left=Math.random()*maxX+"px";
+button.style.top=Math.random()*maxY+"px";
+}
+
+function handleNo(){
+noClickCount++;
+document.getElementById("message").textContent =
+funnyMessages[Math.min(noClickCount-1, funnyMessages.length-1)];
+
+moveNoButton();
+
+document.getElementById("yes-button").style.transform =
+`scale(${1+noClickCount*.1})`;
+}
+
+function handleYes(){
+document.getElementById("proposal-card").classList.add("hidden");
+document.getElementById("success-card").classList.remove("hidden");
+
+confetti({particleCount:200,spread:120,origin:{y:.6}});
+}
+
+createFloatingHearts();
+</script>
+
+</body>
+</html>
